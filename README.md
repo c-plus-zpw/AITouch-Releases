@@ -2,11 +2,19 @@
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 
-- 最新版本：**3.0.4**（versionCode 317）
-- 完整 APK：[AITouch-3.0.4.apk](AITouch-3.0.4.apk)
+- 最新版本：**3.0.5**（versionCode 318）
+- 完整 APK：[AITouch-3.0.5.apk](AITouch-3.0.5.apk)
 - 版本/文件清单：[latest.json](latest.json)
 - 支持文件：`support/chi_sim.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.0.5 更新
+
+- 支持文件与完整包在服务端支持时使用 **8 线程分块下载**，末了仍校验长度和 SHA-256。
+- 安装器在夜间（23:00–07:00）会提示是否自动推迟到下一个 10:00。
+- 选择推迟后，由系统 AlarmClock 精确闹钟唤醒，前台下载服务在锁屏下继续，并显示进度通知。
+- 会引导用户允许“闹钟和提醒（精确闹钟）”、忽略电池优化；Android 13+ 会请求通知权限。
+- 隐私政策升级到 v1.2（测试版）。完整包与安装器同包名、同签名。
 
 ## 安装器如何读取更新
 
@@ -26,7 +34,8 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
-| AITouch-3.0.4.apk | 23386439 | `d0392846f3bed3665e76500ad8bfcb1cedb576e1f2dbf4a5992e01ef6b69594b` |
+| AITouch-3.0.5.apk | 23398805 | `82ee23c7deb27c61ddd0aec848e3729adcc0f2402a942705ccc09d3d79cc0476` |
+| AITouch-3.0.4.apk（旧版） | 23386439 | `d0392846f3bed3665e76500ad8bfcb1cedb576e1f2dbf4a5992e01ef6b69594b` |
 | support/chi_sim.traineddata.gz | 18453672 | `eb689d28f0379f226d007fcd34dd30e1c16544ae375184b7d2850734c6dccda4` |
 | chi_sim.traineddata（解压后） | 42089623 | `323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c` |
 
