@@ -2,13 +2,20 @@
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 
-- 最新版本：**3.0.8**（versionCode 321）
-- 完整 APK：[AITouch-3.0.8.apk](AITouch-3.0.8.apk)
+- 最新版本：**3.0.9**（versionCode 322）
+- 完整 APK：[AITouch-3.0.9.apk](AITouch-3.0.9.apk)
 - 版本/文件清单：[latest.json](latest.json)
+- 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - 标准中文模型：`support/chi_sim.traineddata.gz`
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.0.9 更新
+
+- 应用内新增“第三方开源许可”页：设置 → 隐私与合规，以及首次隐私授权弹窗中均可打开。
+- 随包和本仓库分发 `THIRD_PARTY_LICENSES.txt`，包含 Tesseract、Tesseract4Android、Leptonica、libjpeg（IJG）、libpng 以及本地 OCR 模型的许可证原文和署名。
+- 本版本包含 3.0.8 的保存路径修复和模型组合；仍然不提供 API key。
 
 ## 3.0.8 更新
 
@@ -61,6 +68,7 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.0.9.apk | 48183956 | `9b5e730037ac07fa8bab2adf6ab3ce72397ea3cdaba98129e6408529e82bbfd2` |
 | AITouch-3.0.8.apk | 48175687 | `43b1c62f38770e88c69b2334004ed0e547f2167ccd55197e6205b10658f8eeac` |
 | AITouch-3.0.6.apk（旧版） | 23402901 | `2de4181366086e27d36b9d14607fceb16e67c19cad308e44866e12544458f503` |
 | AITouch-3.0.5.apk（旧版） | 23398805 | `82ee23c7deb27c61ddd0aec848e3729adcc0f2402a942705ccc09d3d79cc0476` |
@@ -71,6 +79,7 @@
 | chi_sim.traineddata（高精度中文解压后） | 13077423 | `4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b` |
 | support/eng_best.traineddata.gz | 12814534 | `522c3783ffe3dd6b80f4e8f3d5c3e2287b475fec8603c41229bb394d8cb4eff7` |
 | eng.traineddata（英文高精度解压后） | 15400601 | `8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba` |
+| THIRD_PARTY_LICENSES.txt | 23608 | `cb70dece7630aa5e494740d04f6d6bfd3ec302c05f911c0542776789c025979e` |
 
 ## 发布更新
 
