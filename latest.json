@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "app": "com.dsh.aitouch",
+  "versionCode": 317,
+  "versionName": "3.0.4",
+  "publishedAt": "2026-12-20",
+  "full": {
+    "name": "AITouch-3.0.4.apk",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.0.4.apk?ref=main",
+    "size": 23386439,
+    "md5": "e510ea127f81d079dabd6353c1d1c194",
+    "sha256": "d0392846f3bed3665e76500ad8bfcb1cedb576e1f2dbf4a5992e01ef6b69594b"
+  },
+  "support": {
+    "id": "ocr-chi_sim-2026-12-20",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/support/chi_sim.traineddata.gz?ref=main",
+    "compressedSize": 18453672,
+    "compressedSha256": "eb689d28f0379f226d007fcd34dd30e1c16544ae375184b7d2850734c6dccda4",
+    "size": 42089623,
+    "sha256": "323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c"
+  }
+}
