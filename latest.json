@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "app": "com.dsh.aitouch",
-  "versionCode": 319,
-  "versionName": "3.0.6",
+  "versionCode": 321,
+  "versionName": "3.0.8",
   "publishedAt": "2026-12-20",
   "full": {
-    "name": "AITouch-3.0.6.apk",
-    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.0.6.apk?ref=main",
-    "size": 23402901,
-    "md5": "93c2a81f12c16663c31f915aecdbac63",
-    "sha256": "2de4181366086e27d36b9d14607fceb16e67c19cad308e44866e12544458f503"
+    "name": "AITouch-3.0.8.apk",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.0.8.apk?ref=main",
+    "size": 48175687,
+    "md5": "98eca0a8dbd61c699414ccf1c69b5143",
+    "sha256": "43b1c62f38770e88c69b2334004ed0e547f2167ccd55197e6205b10658f8eeac"
   },
   "support": {
     "id": "ocr-chi_sim-2026-12-20",
@@ -18,5 +18,31 @@
     "compressedSha256": "eb689d28f0379f226d007fcd34dd30e1c16544ae375184b7d2850734c6dccda4",
     "size": 42089623,
     "sha256": "323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c"
+  },
+  "supportModels": {
+    "standard": {
+      "id": "ocr-chi_sim-2026-12-20",
+      "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/support/chi_sim.traineddata.gz?ref=main",
+      "compressedSize": 18453672,
+      "compressedSha256": "eb689d28f0379f226d007fcd34dd30e1c16544ae375184b7d2850734c6dccda4",
+      "size": 42089623,
+      "sha256": "323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c"
+    },
+    "best": {
+      "id": "ocr-chi_sim_best-2026-12-20",
+      "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/support/chi_sim_best.traineddata.gz?ref=main",
+      "compressedSize": 11985177,
+      "compressedSha256": "9904bd2aa717491e82339c6fdb18d41b6dc63820ae76a833abe644fd981cf0f0",
+      "size": 13077423,
+      "sha256": "4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b"
+    },
+    "english": {
+      "id": "ocr-eng_best-2026-12-20",
+      "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/support/eng_best.traineddata.gz?ref=main",
+      "compressedSize": 12814534,
+      "compressedSha256": "522c3783ffe3dd6b80f4e8f3d5c3e2287b475fec8603c41229bb394d8cb4eff7",
+      "size": 15400601,
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+    }
   }
 }

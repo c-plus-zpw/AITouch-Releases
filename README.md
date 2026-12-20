@@ -2,11 +2,31 @@
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 
-- 最新版本：**3.0.6**（versionCode 319）
-- 完整 APK：[AITouch-3.0.6.apk](AITouch-3.0.6.apk)
+- 最新版本：**3.0.8**（versionCode 321）
+- 完整 APK：[AITouch-3.0.8.apk](AITouch-3.0.8.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 支持文件：`support/chi_sim.traineddata.gz`
+- 标准中文模型：`support/chi_sim.traineddata.gz`
+- 中文高精度模型：`support/chi_sim_best.traineddata.gz`
+- 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.0.8 更新
+
+- 模型配置改为组合选择：
+  - 中文：标准 / 高精度 / 不使用中文；
+  - 英文：高精度英文模型，可直接勾选；
+  - 数字专用：高精度数字/运算符二次识别，复用英文高精度模型并加白名单。
+- **默认组合：中文标准 + 英文高精度 + 数字专用。**
+- 设置和安装器都能选择这套组合；安装器会下载缺少的模型，下载完成后可在设置里切换。
+- 完整包内置中文标准、中文高精度、英文高精度三个模型；安装器不含任何模型。
+- **不提供 API key**：只使用本地 OCR 模型，不接入需要 API key 的云端模型。
+  原因是 API key 会把屏幕消息发送到第三方接口，存在泄露屏幕内容的风险。
+- OCR 引擎为 Tesseract 5.5.1（Tesseract4Android 4.9.0）。中英模型分别识别，
+  多个结果按文字框重合、语言类型和置信度取信；数字专用只替换纯数字区域，
+  不覆盖中英混排文字。
+- 完整包、接入信息等保存直接写入系统「下载」根目录，不再建立交付子目录。
+- 3.0.6 的安装器模型校验、深色界面反色 OCR 回退保留。
+- 为保持安装器小于 5MB，引导视频重新压缩并抽帧核对过画质。
 
 ## 3.0.6 修复
 
@@ -24,15 +44,16 @@
 
 ## 安装器如何读取更新
 
-安装器（单独分发）只缺 OCR 中文模型。它通过 GitHub 公共 API 的 raw 媒体类型读取本仓库的
-`latest.json`，按其中地址和 SHA-256 下载支持文件或完整 APK（这样在 `raw.githubusercontent.com`
-被网络拦截时也能取到同一份公开仓库文件）：
+安装器（单独分发）不内置 OCR 模型。它通过 GitHub 公共 API 的 raw 媒体类型读取本仓库的
+`latest.json`，按其中地址和 SHA-256 下载缺少的模型或完整 APK：
 
-- `support`：`chi_sim.traineddata` 的 gzip 压缩包，安装器下载后解压到
-  应用私有目录，再让 OCR 使用；压缩包和原始模型都校验长度与 SHA-256。
+- `support`：标准中文模型（旧安装器兼容入口）。
+- `supportModels.standard`：标准中文模型。
+- `supportModels.best`：中文高精度模型。
+- `supportModels.english`：英文高精度模型；数字专用也依赖这个文件。
 - `full`：完整 APK。安装器里的“直接下载完整包”会下载它，保存到手机的
-  「下载/DSH-Go」，由你在文件管理器中打开安装。
-- `versionCode` / `versionName`：给安装器/更新流程查看的当前版本号。
+  「下载」，由你在文件管理器中打开安装。
+- 每个支持文件都校验压缩包和原始模型的大小与 SHA-256。
 
 本仓库没有安装器 APK；GitHub 上的直接下载永远是完整 APK。
 
@@ -40,13 +61,18 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
-| AITouch-3.0.6.apk | 23402901 | `2de4181366086e27d36b9d14607fceb16e67c19cad308e44866e12544458f503` |
+| AITouch-3.0.8.apk | 48175687 | `43b1c62f38770e88c69b2334004ed0e547f2167ccd55197e6205b10658f8eeac` |
+| AITouch-3.0.6.apk（旧版） | 23402901 | `2de4181366086e27d36b9d14607fceb16e67c19cad308e44866e12544458f503` |
 | AITouch-3.0.5.apk（旧版） | 23398805 | `82ee23c7deb27c61ddd0aec848e3729adcc0f2402a942705ccc09d3d79cc0476` |
 | AITouch-3.0.4.apk（旧版） | 23386439 | `d0392846f3bed3665e76500ad8bfcb1cedb576e1f2dbf4a5992e01ef6b69594b` |
 | support/chi_sim.traineddata.gz | 18453672 | `eb689d28f0379f226d007fcd34dd30e1c16544ae375184b7d2850734c6dccda4` |
-| chi_sim.traineddata（解压后） | 42089623 | `323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c` |
+| chi_sim.traineddata（标准中文解压后） | 42089623 | `323ae74d4a2ff49e932dbb4d6282fe0e67ddfafda075ec85803ecd077207454c` |
+| support/chi_sim_best.traineddata.gz | 11985177 | `9904bd2aa717491e82339c6fdb18d41b6dc63820ae76a833abe644fd981cf0f0` |
+| chi_sim.traineddata（高精度中文解压后） | 13077423 | `4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b` |
+| support/eng_best.traineddata.gz | 12814534 | `522c3783ffe3dd6b80f4e8f3d5c3e2287b475fec8603c41229bb394d8cb4eff7` |
+| eng.traineddata（英文高精度解压后） | 15400601 | `8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba` |
 
 ## 发布更新
 
 更新版本时替换完整 APK，并同步更新 `latest.json` 里的版本号、文件大小与 SHA-256。
-如果支持文件也变，更新 `support/` 并填写新的 `support.id` 和哈希。
+如果模型也变，更新 `support/` 并填写 `supportModels` 中对应模型的新 `id`、大小和哈希。
