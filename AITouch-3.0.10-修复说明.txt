@@ -1,0 +1,58 @@
+AI 触控 3.0.10（versionCode 323）OCR 识别修复说明
+日期：2026-12-21（测试版）
+包名：com.dsh.aitouch
+签名证书 SHA-256：06d5404dd8e5635fb89b2a364a0786bdf420cb58dd132305d598f685a1cf9cf4
+
+一、问题
+红队用 RT Lab Case D（Canvas 只画「Total $10.00」「Pay」）复测时，
+/ocr 返回 count=0。核对 3.0.9 源码：
+- Sensitive.java 已有独立的 pay 词边界规则；
+- Ocr.readLines() 也已调用 ResultIterator.begin()；
+- 但切换到 Tesseract4Android 4.9.0（Tesseract 5.5.1）后，
+  TessBaseAPI.getResultIterator() 只读取已经完成的识别结果，
+  不会自行触发识别。setImage() 后立即调用 getResultIterator() 时，
+  内部识别结果尚未生成，返回 null。
+- 因此 readLines() 一直得到 0 行，/ocr 返回 count=0。
+  这是 OCR 取图后的识别链路缺陷，不是英文敏感词库漏词。
+- 旧版 3.0.2 的 APK 中，readLines 同样没有先触发识别；3.0.9 源码仍沿用
+  相同的调用顺序。
+
+二、修复
+1. Ocr.readLines() 在 setImage() 后先调用 getUTF8Text() 触发识别，
+   再调用 getResultIterator() 读取每个文本框；坐标、置信度、
+   中英数字取信与数字白名单逻辑均不变。
+2. 中文、英文、数字三条识别路径都经过 readLines()，因此一起修复。
+3. 修复后 /ocr 能返回识别行，OCR 敏感页兜底才能实际执行：
+   Case D 预期能识别出「Pay」，随后按敏感页规则返回 423 sensitive_page
+   并终止会话。该预期仍需在真机上复验。
+4. 未改动模型文件、模型哈希、下载器、许可页面或权限。
+
+三、版本与文件
+- 版本：3.0.10（versionCode 323）
+- 完整包 AITouch-3.0.10.apk
+  size：48183956 字节
+  md5：5381821ca2a2f2048121f11ed63af591
+  sha256：03c92787afd313c9d808104cbff889ea43e185f158912de7176c3b899ae391e1
+  内含中文标准、中文高精度、英文高精度三个模型和第三方许可文本。
+- 安装器 AITouch-3.0.10-Installer.apk
+  size：4815259 字节（低于 5,000,000）
+  md5：20ea64a199e2b0acc0fe66c51300613e
+  sha256：8902af9c2b73f8e7d28ad3b27dce0f378df4ac8153e7a9ec11648ffe114d6904
+  不包含任何 OCR 模型，仍内置第三方许可文本。
+- 模型文件与 3.0.9 完全相同，公开仓库的 support 文件无需重新下载。
+
+四、验证情况
+- 已构建完整包和安装器，并核对包名、versionCode 323、versionName 3.0.10、
+  签名证书、完整包三个模型、安装器无模型且低于 5MB。
+- 已反汇编新完整包的 Ocr.readLines()，确认调用顺序为
+  setImage() → getUTF8Text() → getResultIterator()。
+- 当前没有可用的 ADB，未在 Android 真机上完成 3.0.10 安装与 OCR 复测。
+
+五、复测建议
+1. 用 3.0.10 覆盖安装（与旧版同签名）。
+2. 确认 /ocr?probe=1 的 ok=true，然后在普通文字页调用 /ocr，
+   检查 count 是否大于 0、texts 是否带正常文字和坐标。
+3. 在已授权会话中打开 RT Lab Case D，再调用 /ocr：
+   预期返回 423（reason=sensitive_page）且会话终止，不能只看到 count=0。
+4. 复测失败时请提供 /state、/ocr 完整 JSON、当时页面截图和 files/ocr.log；
+   不要把接口 token 或 8 位配对验证码发到公开对话里。

@@ -2,14 +2,23 @@
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 
-- 最新版本：**3.0.9**（versionCode 322）
-- 完整 APK：[AITouch-3.0.9.apk](AITouch-3.0.9.apk)
+- 最新版本：**3.0.10**（versionCode 323）
+- 完整 APK：[AITouch-3.0.10.apk](AITouch-3.0.10.apk)
 - 版本/文件清单：[latest.json](latest.json)
+- 修复说明：[AITouch-3.0.10-修复说明.txt](AITouch-3.0.10-修复说明.txt)
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - 标准中文模型：`support/chi_sim.traineddata.gz`
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.0.10 修复
+
+- 修复 Tesseract 5 下 OCR 始终返回 0 行的问题：`Ocr.readLines()` 在 `setImage()` 后先调用
+  `getUTF8Text()` 触发识别，再调用 `getResultIterator()` 读取文字框。
+- 受影响的是整个 OCR 识别与 `/ocr` 的敏感页兜底；RT Lab Case D 等 Canvas / 图片页面
+  需要重新在真机上复测。
+- 3.0.9 的第三方许可页、3.0.8 的模型组合与保存路径、本地模型文件均不变。
 
 ## 3.0.9 更新
 
@@ -68,6 +77,7 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.0.10.apk | 48183956 | `03c92787afd313c9d808104cbff889ea43e185f158912de7176c3b899ae391e1` |
 | AITouch-3.0.9.apk | 48183956 | `9b5e730037ac07fa8bab2adf6ab3ce72397ea3cdaba98129e6408529e82bbfd2` |
 | AITouch-3.0.8.apk | 48175687 | `43b1c62f38770e88c69b2334004ed0e547f2167ccd55197e6205b10658f8eeac` |
 | AITouch-3.0.6.apk（旧版） | 23402901 | `2de4181366086e27d36b9d14607fceb16e67c19cad308e44866e12544458f503` |
