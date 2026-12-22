@@ -1,16 +1,34 @@
 # AI 触控（AITouch）测试版更新仓库
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
+本仓库另提供更新清单、本地模型、技能包、修复说明和隐私政策。
 
-- 最新版本：**3.0.10**（versionCode 323）
-- 完整 APK：[AITouch-3.0.10.apk](AITouch-3.0.10.apk)
+- 最新版本：**3.1.0**（versionCode 324）
+- 完整 APK：[AITouch-3.1.0.apk](AITouch-3.1.0.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 修复说明：[AITouch-3.0.10-修复说明.txt](AITouch-3.0.10-修复说明.txt)
+- 修复说明：[AITouch-3.1.0-修复说明.txt](AITouch-3.1.0-修复说明.txt)
+- 配套技能：[aitouch-skill-v45.zip](aitouch-skill-v45.zip)
+- 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.3）
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - 标准中文模型：`support/chi_sim.traineddata.gz`
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.1.0 更新
+
+- 配对验证卡和点阵授权卡可上下左右拖动；松手 X 自动回中，Y 保留。
+- 新增应用访问名单：默认白名单，可切黑名单；黑名单默认加入微信、银行、证券/股票、彩票类应用，
+  并默认拦截无桌面入口应用，可在完整应用目录中逐个取消。列表显示应用名和包名。
+- 新增本机访问与操作审计：记录 AI 自称（序号+名称）、调用程序、接口、动作、目标、结果和会话事件；
+  输入文本不记原文、密钥/验证码/令牌不写入；设置页可看/保存，`GET /audit` 需会话。
+- AI 每次调用必须带 `X-AI-Id` 自报序号；每次 `/use` 前，同一调用程序+同一 AI 5 分钟内只弹一次
+  调用方确认卡（左“继续操控”不加高亮、右“取消操控”高亮），对不上号时显示
+  “调用方有可能不是 xxx，请谨慎使用”。
+- 配对成功后不再自动开会话；必须 `/use` 并通过调用方确认。旧客户端会被 428 `ai_identity_required` 拒绝。
+- 隐私政策升到 v1.3（PRIVACY_VERSION=4），首次打开需重新同意。仍不提供 API key。
+- 配套技能 v45：`aitouch.py` 每条操作命令必须带 `--ai N`；云端 `/tmp/at.py` 支持
+  `--ai N` 或 `AITOUCH_AI=N`。序号表见修复说明和技能文档。
 
 ## 3.0.10 修复
 
@@ -77,6 +95,7 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.1.0.apk | 48200340 | `2ba4a579c448d928213e53224fc66b9306a6b1f047e358f4606412f2f7cc6e0f` |
 | AITouch-3.0.10.apk | 48183956 | `03c92787afd313c9d808104cbff889ea43e185f158912de7176c3b899ae391e1` |
 | AITouch-3.0.9.apk | 48183956 | `9b5e730037ac07fa8bab2adf6ab3ce72397ea3cdaba98129e6408529e82bbfd2` |
 | AITouch-3.0.8.apk | 48175687 | `43b1c62f38770e88c69b2334004ed0e547f2167ccd55197e6205b10658f8eeac` |
@@ -89,6 +108,8 @@
 | chi_sim.traineddata（高精度中文解压后） | 13077423 | `4fef2d1306c8e87616d4d3e4c6c67faf5d44be3342290cf8f2f0f6e3aa7e735b` |
 | support/eng_best.traineddata.gz | 12814534 | `522c3783ffe3dd6b80f4e8f3d5c3e2287b475fec8603c41229bb394d8cb4eff7` |
 | eng.traineddata（英文高精度解压后） | 15400601 | `8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba` |
+| aitouch-skill-v45.zip | 28175 | `47006f31bb5e39968b720b618daed0e88e60f4f560783fbc33b940c340bd23c7` |
+| AITouch-3.1.0-修复说明.txt | 7339 | `2dac0d73674393dc8e1caa490a0648c08c361cf304e57c6aeef1c9960e6dd50c` |
 | THIRD_PARTY_LICENSES.txt | 23608 | `cb70dece7630aa5e494740d04f6d6bfd3ec302c05f911c0542776789c025979e` |
 
 ## 发布更新
