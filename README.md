@@ -3,10 +3,10 @@
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 本仓库另提供更新清单、本地模型、技能包、修复说明和隐私政策。
 
-- 最新版本：**3.2.0**（versionCode 325）
-- 完整 APK：[AITouch-3.2.0（用户包）.apk](AITouch-3.2.0（用户包）.apk)
+- 最新版本：**3.2.1**（versionCode 326）
+- 完整 APK：[AITouch-3.2.1（用户包）.apk](AITouch-3.2.1（用户包）.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 修复说明：[AITouch-3.2.0-修复说明.txt](AITouch-3.2.0-修复说明.txt)
+- 修复说明：[AITouch-3.2.1-修复说明.txt](AITouch-3.2.1-修复说明.txt)
 - 配套技能：[aitouch-skill-v46.zip](aitouch-skill-v46.zip)
 - 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.4）
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
@@ -14,6 +14,14 @@
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.2.1 更新
+
+- 首页在接口区下方新增「重要开关」：本机 AI 接口、操作提示与一键停止、音量键急停、
+  ADB 调试防护，四项都与安全板块共用状态，仍为整行长按 3 秒切换。
+- 首页显示接口运行状态与当前端口；页底链接指向其余安全设置。
+- 3.2.0 的免确认与无限授权、1 小时确认、点阵混淆、8 位验证码开关等功能不变；
+  隐私政策仍为 v1.4，技能仍为 v46。
 
 ## 3.2.0 更新
 
@@ -110,6 +118,8 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.2.1（用户包）.apk | 48220820 | `e11de901f5f9e6a8054ba690122da8f809f5fef0f3b63a732fbb7ce82435158f` |
+| AITouch-3.2.1-修复说明.txt | 3005 | `e0506faa564103a47132622bd896ea712a337109214492059f6d175dc4df8c3d` |
 | AITouch-3.2.0（用户包）.apk | 48220820 | `39cad18849f654828f90b8f6b0653711ce6f573a815d97c930b4679aa8576310` |
 | aitouch-skill-v46.zip | 29905 | `503f4cceb369bb1e0b609aff932caeea932bccb9e7817d67de74a1c2c07b8c2e` |
 | AITouch-3.2.0-修复说明.txt | 5131 | `f313703665afea6985909dee0b18e2afe057fb699610fcc23a811d64c09573be` |
