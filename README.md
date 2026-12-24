@@ -3,17 +3,32 @@
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 本仓库另提供更新清单、本地模型、技能包、修复说明和隐私政策。
 
-- 最新版本：**3.1.0**（versionCode 324）
-- 完整 APK：[AITouch-3.1.0.apk](AITouch-3.1.0.apk)
+- 最新版本：**3.2.0**（versionCode 325）
+- 完整 APK：[AITouch-3.2.0（用户包）.apk](AITouch-3.2.0（用户包）.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 修复说明：[AITouch-3.1.0-修复说明.txt](AITouch-3.1.0-修复说明.txt)
-- 配套技能：[aitouch-skill-v45.zip](aitouch-skill-v45.zip)
-- 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.3）
+- 修复说明：[AITouch-3.2.0-修复说明.txt](AITouch-3.2.0-修复说明.txt)
+- 配套技能：[aitouch-skill-v46.zip](aitouch-skill-v46.zip)
+- 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.4）
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - 标准中文模型：`support/chi_sim.traineddata.gz`
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.2.0 更新
+
+- 安全开关集中到「自检&设置 → 安全」；全部改为整行长按 3 秒切换，显示行内进度，
+  不再使用右侧开关，也不再点阵二次确认。提示条与音量键急停继续互相兜底。
+- 新增「免确认与无限授权」多选（默认关闭）：可关闭调用方确认、取消 15 分钟授权并显示 ∞、
+  关闭配对卡 8 位验证码。勾选项会记住；生效状态仅当前进程，重启 App/手机后需重新长按开启。
+- 开启满 1 小时弹安全确认；5 分钟不选、锁屏/息屏、系统免打扰、视频或媒体播放中不弹并
+  自动关闭，下次打开 App 说明原因。
+- 「增加验证难度」可关闭首次 8 位验证码（对后续配对持续生效），或开启点阵乱序；
+  宽松模式里的关闭 8 位验证码只在该模式生效期间有效。
+- 点阵数字默认随机旋转；开启「高强度混淆」后混入罗马数字 Ⅰ–Ⅵ，数字仍保留；
+  8 位验证码不变。
+- 隐私政策升到 v1.4（PRIVACY_VERSION=5），升级后需重新同意；用户包未新增系统权限。
+- 配套技能 v46：适配 autoPaired / codeRequired / consentInfinite。
 
 ## 3.1.0 更新
 
@@ -95,6 +110,9 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.2.0（用户包）.apk | 48220820 | `39cad18849f654828f90b8f6b0653711ce6f573a815d97c930b4679aa8576310` |
+| aitouch-skill-v46.zip | 29905 | `503f4cceb369bb1e0b609aff932caeea932bccb9e7817d67de74a1c2c07b8c2e` |
+| AITouch-3.2.0-修复说明.txt | 5131 | `f313703665afea6985909dee0b18e2afe057fb699610fcc23a811d64c09573be` |
 | AITouch-3.1.0.apk | 48200340 | `2ba4a579c448d928213e53224fc66b9306a6b1f047e358f4606412f2f7cc6e0f` |
 | AITouch-3.0.10.apk | 48183956 | `03c92787afd313c9d808104cbff889ea43e185f158912de7176c3b899ae391e1` |
 | AITouch-3.0.9.apk | 48183956 | `9b5e730037ac07fa8bab2adf6ab3ce72397ea3cdaba98129e6408529e82bbfd2` |
