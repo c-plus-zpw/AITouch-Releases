@@ -3,10 +3,10 @@
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
 本仓库另提供更新清单、本地模型、技能包、修复说明和隐私政策。
 
-- 最新版本：**3.2.1**（versionCode 326）
-- 完整 APK：[AITouch-3.2.1（用户包）.apk](AITouch-3.2.1（用户包）.apk)
+- 最新版本：**3.2.2**（versionCode 327）
+- 完整 APK：[AITouch-3.2.2（用户包）.apk](AITouch-3.2.2（用户包）.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 修复说明：[AITouch-3.2.1-修复说明.txt](AITouch-3.2.1-修复说明.txt)
+- 修复说明：[AITouch-3.2.2-修复说明.txt](AITouch-3.2.2-修复说明.txt)
 - 配套技能：[aitouch-skill-v46.zip](aitouch-skill-v46.zip)
 - 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.4）
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
@@ -14,6 +14,13 @@
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.2.2 更新
+
+- 首页新增「重要开关」：本机 AI 接口、操作提示与一键停止、音量键急停、ADB 调试防护；
+  与安全板块共用状态，均为整行长按 3 秒切换。
+- 首页改为可滚动，修复 3.2.1 中间构建中快捷开关在较矮屏幕/较大字体下可能超出屏幕、
+  下方内容无法访问的问题。请使用 3.2.2。
 
 ## 3.2.1 更新
 
@@ -118,6 +125,8 @@
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.2.2（用户包）.apk | 48220820 | `aa402ea70e790403391e81357efb9ad3d30a09c91904b381a9363e9f253fea6c` |
+| AITouch-3.2.2-修复说明.txt | 3413 | `036eb70480fd060256272956382fbed9df20a88702d7ec9196d8a91ce3d0d1ad` |
 | AITouch-3.2.1（用户包）.apk | 48220820 | `e11de901f5f9e6a8054ba690122da8f809f5fef0f3b63a732fbb7ce82435158f` |
 | AITouch-3.2.1-修复说明.txt | 3005 | `e0506faa564103a47132622bd896ea712a337109214492059f6d175dc4df8c3d` |
 | AITouch-3.2.0（用户包）.apk | 48220820 | `39cad18849f654828f90b8f6b0653711ce6f573a815d97c930b4679aa8576310` |

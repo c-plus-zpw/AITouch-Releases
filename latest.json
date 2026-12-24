@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "app": "com.dsh.aitouch",
-  "versionCode": 326,
-  "versionName": "3.2.1",
+  "versionCode": 327,
+  "versionName": "3.2.2",
   "publishedAt": "2026-12-24",
   "full": {
-    "name": "AITouch-3.2.1（用户包）.apk",
-    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.2.1%EF%BC%88%E7%94%A8%E6%88%B7%E5%8C%85%EF%BC%89.apk?ref=main",
+    "name": "AITouch-3.2.2（用户包）.apk",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.2.2%EF%BC%88%E7%94%A8%E6%88%B7%E5%8C%85%EF%BC%89.apk?ref=main",
     "size": 48220820,
-    "md5": "7f8b6d4ced02637160aed5a3ce89a1cb",
-    "sha256": "e11de901f5f9e6a8054ba690122da8f809f5fef0f3b63a732fbb7ce82435158f"
+    "md5": "f9b54f0dd310aca451bd9606159b3fc1",
+    "sha256": "aa402ea70e790403391e81357efb9ad3d30a09c91904b381a9363e9f253fea6c"
   },
   "support": {
     "id": "ocr-chi_sim-2026-12-20",
