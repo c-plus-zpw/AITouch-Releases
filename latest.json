@@ -45,5 +45,12 @@
       "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
     }
   },
-  "releaseNotes": "3.3.0：新增应用内自动更新（自动检查→下载校验→系统安装确认）；内置并公开 v47 帮助扩展；支持 ETag 清单缓存和已下载更新包复用。旧版 3.2.2 及更早需手动安装本版一次。"
+  "releaseNotes": "3.3.0：新增应用内自动更新（自动检查→下载校验→系统安装确认）；内置并公开 v47 帮助扩展；支持 ETag 清单缓存和已下载更新包复用。旧版 3.2.2 及更早需手动安装本版一次。",
+  "extension": {
+    "name": "aitouch-skill-v47.zip",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/aitouch-skill-v47.zip?ref=main",
+    "size": 1875171,
+    "md5": "a86d0701bb10498431c546780c1052b3",
+    "sha256": "e0c43da68726e958746a60dc0243cdfb310166e672ecb6e849d0b603024b68cc"
+  }
 }
