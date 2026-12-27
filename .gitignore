@@ -1,3 +1,6 @@
 *.part
 *.tmp
 .DS_Store
+__pycache__/
+source/native/build/
+source/dist/

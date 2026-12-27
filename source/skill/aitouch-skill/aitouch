@@ -1,0 +1,10 @@
+#!/bin/sh
+set -u
+d=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+case "$(uname -m)" in
+  x86_64|amd64) exe="$d/aitouch-x86_64" ;;
+  aarch64|arm64) exe="$d/aitouch-aarch64" ;;
+  *) echo "unsupported arch: $(uname -m)" >&2; exit 2 ;;
+esac
+if [ ! -x "$exe" ]; then chmod +x "$exe" 2>/dev/null || true; fi
+exec "$exe" "$@"
