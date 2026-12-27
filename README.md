@@ -1,19 +1,55 @@
-# AI 触控（AITouch）测试版更新仓库
+# AI 触控（AITouch）发布与技术源码仓库
 
 **本仓库直接下载到的是完整 APK，不是安装器。** 安装器不放在这个仓库。
-本仓库另提供更新清单、本地模型、技能包、修复说明和隐私政策。
+本仓库同时提供公开技术源码、更新清单、本地模型、技能包、修复说明和隐私政策。
 
-- 最新版本：**3.2.2**（versionCode 327）
-- 完整 APK：[AITouch-3.2.2（用户包）.apk](AITouch-3.2.2（用户包）.apk)
+> 当前公开版本：**3.3.0**（versionCode 330）。从 3.3.0 起支持应用内自动更新；
+> 3.2.2 及以前版本没有更新器，需要手动安装一次 3.3.0，之后才能自动发现新版本。
+
+- 最新版本：**3.3.0**（versionCode 330）
+- 完整 APK：[AITouch-3.3.0（用户包）.apk](AITouch-3.3.0（用户包）.apk)
 - 版本/文件清单：[latest.json](latest.json)
-- 修复说明：[AITouch-3.2.2-修复说明.txt](AITouch-3.2.2-修复说明.txt)
-- 配套技能：[aitouch-skill-v46.zip](aitouch-skill-v46.zip)
+- 修复说明：[AITouch-3.3.0-修复说明.txt](AITouch-3.3.0-修复说明.txt)
+- 配套技能：[aitouch-skill-v47.zip](aitouch-skill-v47.zip)
+- 公开技术源码：[source/](source/)（安全相关代码不公开，见 [SECURITY.md](SECURITY.md)）
+- 项目许可证：[LICENSE](LICENSE)（Apache-2.0）
 - 隐私政策：[privacy-policy.html](privacy-policy.html)（v1.4）
 - 第三方开源许可：[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - 标准中文模型：`support/chi_sim.traineddata.gz`
 - 中文高精度模型：`support/chi_sim_best.traineddata.gz`
 - 英文高精度模型：`support/eng_best.traineddata.gz`
 - 应用尚未上架，仍保留测试版提示与测试版风险说明。
+
+## 3.3.0 更新
+
+- **应用内自动更新**：应用启动或回到前台后自动检查本仓库版本清单（最多每 6 小时一次），
+  设置里的“检查更新”可随时手动检查。发现新版本后弹窗提示；点击“立即更新”会自动下载、
+  校验 SHA-256、包名、版本和签名，然后交给系统安装器。
+- 普通应用不能静默安装：最后一步必须由用户在系统安装页确认；首次可能要在系统设置里
+  允许“AI 触控”安装未知应用。没有 root 或设备所有者权限无法跳过这一步。
+- 下载源只接受 GitHub 公开 API 地址；已下载的同版本更新包校验后复用，版本清单使用
+  ETag 条件请求，304 时复用本地缓存，减少重复流量。
+- **v47 帮助扩展**：APK 内置 v47，并同步上传 `aitouch-skill-v47.zip`。v47 使用
+  C++ native 帮助程序，旧的 Python 客户端和长帮助不再作为 v47 内容。
+- **公开技术源码**：同一个仓库新增 `source/`，随 3.3.0 首次公开，不补旧版本。
+- 用户完整包新增 `REQUEST_INSTALL_PACKAGES` 权限和系统安装结果接收器；隐私政策仍为
+  v1.4，不新增屏幕内容、文字指令、访问令牌或设备标识上传。
+- 管理员验证包不参与公开自动更新，避免被普通用户包覆盖。
+
+## 公开技术源码
+
+本仓库公开 AITouch 的部分技术/性能源码，入口在 [source/](source/)，许可证为
+[Apache-2.0](LICENSE)。公开内容包括节点树读取、OCR、屏幕采集、支持文件下载/校验、
+应用内更新、C++ 帮助程序和 v47 打包脚本；`native/` 可以直接构建和跑模拟接口测试。
+
+**安全相关实现不公开**，包括连接授权/会话、配对与调用方确认、点阵授权、应用访问
+白名单/黑名单、敏感页保护、ADB 调试防护、审计、管理员验证、token/凭据/签名密钥、
+以及 HTTP 接口鉴权等。AITouch 能读屏和注入触控，公开这些判定与防绕过实现会削弱
+用户设备上的保护；这不是付费门槛，正式 App 没有付费功能。安全边界和漏洞报告方式见
+[SECURITY.md](SECURITY.md)，删减清单和原因见 [source/README.md](source/README.md)。
+
+公开源码是**技术参考子集，不是完整可编译工程**；缺少安全模块，不能再编译出完整 App。
+如果这个项目对你有帮助，欢迎 Star；发布包和源码都在本仓库。
 
 ## 3.2.2 更新
 
@@ -121,10 +157,17 @@
 
 本仓库没有安装器 APK；GitHub 上的直接下载永远是完整 APK。
 
+3.3.0 起的用户完整包也会读取同一个 `latest.json`，按 `versionCode` 检查新版本，
+用 `full` 下载并校验后交给系统 PackageInstaller。3.2.2 及以前版本没有这个逻辑，
+所以旧版用户必须手动安装 3.3.0 一次。
+
 ## 校验
 
 | 文件 | 字节数 | SHA-256 |
 |---|---:|---|
+| AITouch-3.3.0（用户包）.apk | 50072212 | `d6acc450779f5511d3d00fdd965539918cb740757d340a062acdee83975dbbe0` |
+| AITouch-3.3.0-修复说明.txt | 4878 | `b38fce35e52b072d888655970005ba99faa6d0c5d29b70ed0c0d9b7dcb4ea50f` |
+| aitouch-skill-v47.zip | 1875171 | `e0c43da68726e958746a60dc0243cdfb310166e672ecb6e849d0b603024b68cc` |
 | AITouch-3.2.2（用户包）.apk | 48220820 | `aa402ea70e790403391e81357efb9ad3d30a09c91904b381a9363e9f253fea6c` |
 | AITouch-3.2.2-修复说明.txt | 3413 | `036eb70480fd060256272956382fbed9df20a88702d7ec9196d8a91ce3d0d1ad` |
 | AITouch-3.2.1（用户包）.apk | 48220820 | `e11de901f5f9e6a8054ba690122da8f809f5fef0f3b63a732fbb7ce82435158f` |
