@@ -1,9 +1,9 @@
 # AITouch 公开技术源码 / Public technical source
 
-本目录是 **AITouch 3.3.0 的部分技术源码**，与安装包发布在同一个仓库。
+本目录是 **AITouch 3.3.1 的部分技术源码**，与安装包发布在同一个仓库。
 它不是完整 Android 工程，也**不能直接编译出完整 App**。
 
-This directory is a **selected technical snapshot of AITouch 3.3.0**, published in
+This directory is a **selected technical snapshot of AITouch 3.3.1**, published in
 the same repository as the release APK. It is **not** a complete Android project
 and is intentionally not buildable end-to-end.
 
@@ -25,7 +25,8 @@ source/
 | `Ocr.java` | 本地 Tesseract OCR、中英/数字结果融合 |
 | `CaptureService.java` | MediaProjection 屏幕采集 |
 | `Support*.java` | OCR 模型下载、8 线程 Range 下载、长度/SHA-256 校验、10:00 定时下载与前台保活 |
-| `Updater.java` | 应用内更新：ETag 条件清单、完整包缓存复用、SHA-256/签名校验、系统安装器 |
+| `Updater.java` | 应用内更新核心：ETag 条件清单、版本比较、完整包缓存复用、SHA-256/签名校验、系统安装器 |
+| `UpdateActivity.java` | 完整更新页：首页/设置入口后的检查、版本说明、下载进度、安装权限、取消与重试 |
 | `UpdateInstallReceiver.java` | 接收 PackageInstaller 会话状态并打开系统确认页 |
 | `A11yService.partial.java` | 无障碍服务技术节选：窗口读取、原生截图、节点快照、手势注入；安全闸门已删减 |
 | `native/` | C++17 编写的 v47 帮助程序、帮助文本与模拟接口测试 |
@@ -105,8 +106,8 @@ tests are fake values.
 
 ## 版本 / Version
 
-本目录从 **3.3.0** 开始公开，不补旧版本的源码。更新包与清单同步发布在仓库根目录。
-The public source starts at **3.3.0**; older source versions are not backfilled.
+本目录从 **3.3.0** 开始公开，不补旧版本的源码；3.3.1 已同步更新页修复代码。更新包与清单同步发布在仓库根目录。
+The public source starts at **3.3.0**; older source versions are not backfilled. 3.3.1 includes the revised update page.
 The release package and manifest are published at the repository root.
 
 ## 许可与安全 / License and security
