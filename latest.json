@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "app": "com.dsh.aitouch",
-  "versionCode": 330,
-  "versionName": "3.3.0",
-  "publishedAt": "2026-12-27",
+  "versionCode": 331,
+  "versionName": "3.3.1",
+  "publishedAt": "2026-12-28",
   "full": {
-    "name": "AITouch-3.3.0（用户包）.apk",
-    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.3.0%EF%BC%88%E7%94%A8%E6%88%B7%E5%8C%85%EF%BC%89.apk?ref=main",
-    "size": 50072212,
-    "md5": "42ec4cd0934e8725ef1bc7fd05af26ec",
-    "sha256": "d6acc450779f5511d3d00fdd965539918cb740757d340a062acdee83975dbbe0"
+    "name": "AITouch-3.3.1（用户包）.apk",
+    "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/AITouch-3.3.1%EF%BC%88%E7%94%A8%E6%88%B7%E5%8C%85%EF%BC%89.apk?ref=main",
+    "size": 50076308,
+    "md5": "451683a78415972ac60a995a0f37c54a",
+    "sha256": "bb6f2994b4684ece257425f8a0b0b587b20e77485e9f4650f77fc4106e326466"
   },
   "support": {
     "id": "ocr-chi_sim-2026-12-20",
@@ -45,7 +45,7 @@
       "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
     }
   },
-  "releaseNotes": "3.3.0：新增应用内自动更新（自动检查→下载校验→系统安装确认）；内置并公开 v47 帮助扩展；支持 ETag 清单缓存和已下载更新包复用。旧版 3.2.2 及更早需手动安装本版一次。",
+  "releaseNotes": "3.3.1：修复更新入口。首页新增“检查更新”并显示发现新版本；检查更新改为完整更新页，含版本/大小/说明/下载进度/权限/重试；从自检与设置进入时关闭设置面板，自动检查改为首页入口加短提示。3.3.0 建议手动安装本版。",
   "extension": {
     "name": "aitouch-skill-v47.zip",
     "url": "https://api.github.com/repos/c-plus-zpw/AITouch-Releases/contents/aitouch-skill-v47.zip?ref=main",
